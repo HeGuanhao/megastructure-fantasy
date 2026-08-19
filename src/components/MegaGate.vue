@@ -3,8 +3,14 @@ import { onMounted, onBeforeUnmount, ref } from 'vue'
 
 // 巨构场景：滚动驱动的视差 —— 生图完整等高展示 + 虚化底衬；无图时回退 CSS 巨门
 // 注意拼接 BASE_URL，兼容 GitHub Pages 子路径部署
+import lqip from '../generated/lqip.json'
 const base = import.meta.env.BASE_URL
-const gateImgUrl = base + 'images/gate.jpg'
+const gateImgUrl = base + 'images/gate.webp'
+const gateStyle = {
+  backgroundImage: `url(${lqip.gate})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center'
+}
 const sec = ref(null)
 const gateImg = ref(null)
 const gate = ref(null)
@@ -52,7 +58,16 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
     <div class="gate-sticky" :class="{ 'has-img': imgOk }">
       <!-- AI 生图：全屏铺满，滚动驱动纵向平移，渐变融合边缘 -->
       <template v-if="imgOk">
-        <img ref="gateImg" class="scene-img" :src="gateImgUrl" alt="巨门" @error="imgOk = false" />
+        <img
+          ref="gateImg"
+          class="scene-img"
+          :src="gateImgUrl"
+          :style="gateStyle"
+          alt="巨门"
+          loading="lazy"
+          decoding="async"
+          @error="imgOk = false"
+        />
         <div class="edge-fade" aria-hidden="true"></div>
       </template>
 

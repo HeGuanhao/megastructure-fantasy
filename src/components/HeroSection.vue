@@ -1,16 +1,30 @@
 <script setup>
 import { ref } from 'vue'
 import CharMoon from './CharMoon.vue'
+import lqip from '../generated/lqip.json'
 
-// 可选：public/images/hero-bg.jpg 存在时作为 Hero 远景氛围
-// 注意拼接 BASE_URL，兼容 GitHub Pages 子路径部署
+// 可选：public/images/hero-bg.webp 存在时作为 Hero 远景氛围
+// 注意拼接 BASE_URL，兼容 GitHub Pages 子路径部署；LQIP 模糊占位先行显示
 const base = import.meta.env.BASE_URL
 const bgOk = ref(true)
+const bgStyle = {
+  backgroundImage: `url(${lqip['hero-bg']})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center 26%'
+}
 </script>
 
 <template>
   <section id="hero" class="hero">
-    <img v-if="bgOk" class="hero-bg" :src="base + 'images/hero-bg.jpg'" alt="" @error="bgOk = false" />
+    <img
+      v-if="bgOk"
+      class="hero-bg"
+      :src="base + 'images/hero-bg.webp'"
+      :style="bgStyle"
+      alt=""
+      fetchpriority="high"
+      @error="bgOk = false"
+    />
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="section-tag hero-tag">CHAR DARK MOON · WARM REMAKE</p>

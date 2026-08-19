@@ -1,10 +1,24 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref } from 'vue'
+import lqip from '../generated/lqip.json'
 
 // 结构档案：四座巨构，全屏铺满 + 渐变融合，四种不同渲染
 // frame=内嵌金线画框+视差 / curtain=帘幕揭示 / corridor=滚动长卷 / portal=金环聚焦
 // 注意拼接 BASE_URL，兼容 GitHub Pages 子路径部署
 const base = import.meta.env.BASE_URL
+
+// WebP 压缩图路径 + LQIP 模糊占位
+function imgUrl(s) {
+  return s.img.replace('.jpg', '.webp')
+}
+function lqipStyle(s) {
+  return {
+    backgroundImage: `url(${lqip[s.art]})`,
+    backgroundSize: 'cover',
+    backgroundPosition: s.pos,
+    objectPosition: s.pos
+  }
+}
 const structures = [
   {
     id: 'S-01',
@@ -127,9 +141,12 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
           <img
             class="pan-img"
             :class="{ loaded: imgLoaded.includes(s.id) }"
-            :src="s.img"
+            :src="imgUrl(s)"
             :alt="s.name"
             :data-sid="s.id"
+            :style="lqipStyle(s)"
+            loading="lazy"
+            decoding="async"
             data-pan
             @load="onImgLoad(s.id)"
             @error="onImgErr(s.id)"
@@ -157,10 +174,12 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
             <img
               class="cover-img"
               :class="{ loaded: imgLoaded.includes(s.id) }"
-              :src="s.img"
+              :src="imgUrl(s)"
               :alt="s.name"
               :data-sid="s.id"
-              :style="{ objectPosition: s.pos }"
+              :style="lqipStyle(s)"
+              loading="lazy"
+              decoding="async"
               v-bind="s.effect === 'frame' ? { 'data-parallax': '' } : {}"
               @load="onImgLoad(s.id)"
               @error="onImgErr(s.id)"

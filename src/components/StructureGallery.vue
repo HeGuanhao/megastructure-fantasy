@@ -3,6 +3,8 @@ import { onMounted, onBeforeUnmount, ref } from 'vue'
 
 // 结构档案：四座巨构，全屏铺满 + 渐变融合，四种不同渲染
 // frame=内嵌金线画框+视差 / curtain=帘幕揭示 / corridor=滚动长卷 / portal=金环聚焦
+// 注意拼接 BASE_URL，兼容 GitHub Pages 子路径部署
+const base = import.meta.env.BASE_URL
 const structures = [
   {
     id: 'S-01',
@@ -10,7 +12,7 @@ const structures = [
     en: 'The Sanctum',
     art: 'sanctum',
     effect: 'frame',
-    img: '/images/sanctum.jpg',
+    img: base + 'images/sanctum.jpg',
     pos: 'center 30%',
     desc: '层层收分的阶梯金字塔，顶部长明灯百年不熄。朝圣者沿 999 级台阶拾级而上，直到人比尘埃还小。',
     data: ['H 268M', 'LEVELS ×9', 'EST. 公元前 ??']
@@ -21,7 +23,7 @@ const structures = [
     en: 'The Ladder',
     art: 'ladder',
     effect: 'curtain',
-    img: '/images/ladder.jpg',
+    img: base + 'images/ladder.jpg',
     pos: 'center 38%',
     desc: '一根刺破云层的垂直轴。没有人见过它的顶端，只有传说中的维修队上去了，就再也没有下来。',
     data: ['H 1200M+', 'RUNGS ×∞', 'STATUS 未完成']
@@ -32,7 +34,7 @@ const structures = [
     en: 'The Cloister',
     art: 'cloister',
     effect: 'corridor',
-    img: '/images/cloister.jpg',
+    img: base + 'images/cloister.jpg',
     pos: 'center 50%',
     desc: '无限重复的拱，向地平线两端延伸。回声需要四十秒才能走完一个来回，像某种缓慢的呼吸。',
     data: ['ARCHES ×4096', 'SPAN 88M', 'ECHO 40S']
@@ -43,7 +45,7 @@ const structures = [
     en: 'The Ring Ruin',
     art: 'ring',
     effect: 'portal',
-    img: '/images/ring.jpg',
+    img: base + 'images/ring.jpg',
     pos: 'center 50%',
     desc: '半截沉入大地的巨环。有人说它是门，有人说它是锁。黄昏时，落日会精准地穿过圆心。',
     data: ['Ø 520M', 'BURIED 61%', 'ALIGN 冬至']

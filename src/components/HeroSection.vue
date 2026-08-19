@@ -3,12 +3,14 @@ import { ref } from 'vue'
 import CharMoon from './CharMoon.vue'
 
 // 可选：public/images/hero-bg.jpg 存在时作为 Hero 远景氛围
+// 注意拼接 BASE_URL，兼容 GitHub Pages 子路径部署
+const base = import.meta.env.BASE_URL
 const bgOk = ref(true)
 </script>
 
 <template>
   <section id="hero" class="hero">
-    <img v-if="bgOk" class="hero-bg" :src="'/images/hero-bg.jpg'" alt="" @error="bgOk = false" />
+    <img v-if="bgOk" class="hero-bg" :src="base + 'images/hero-bg.jpg'" alt="" @error="bgOk = false" />
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="section-tag hero-tag">CHAR DARK MOON · WARM REMAKE</p>

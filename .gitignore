@@ -1,0 +1,5 @@
+node_modules
+dist
+shot-*.png
+*.local
+.DS_Store
